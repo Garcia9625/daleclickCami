@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cami 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #ff6b8b, #ff99ac, #ffccd5);
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff4d6d;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff4d6d, #ff758f, #ffb3c1);
+            z-index: -1;
+            border-radius: 30px;
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+        
+        .for-cami {
+            color: #ff3366;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .heart-container {
+            margin: 25px 0;
+            position: relative;
+            height: 100px;
+        }
+        
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff4d6d;
+            font-size: 80px;
+            animation: heartbeat 1.2s infinite;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 10;
+        }
+        
+        .btn-yes:hover {
+            background-color: #ff3355;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+        
+        .btn-no {
+            background-color: #4a4a4a;
+            color: white;
+            transition: transform 0.1s;
+            position: relative;
+        }
+        
+        .btn-no:hover {
+            background-color: #333333;
+        }
+        
+        .dog-photo-container {
+            margin: 30px auto;
+            max-width: 500px;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .dog-photo-frame {
+            border: 15px solid #ffccd5;
+            border-radius: 15px;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dog-photo-frame::before {
+            content: "For Cami 💕";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 77, 109, 0.9);
+            color: white;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+        
+        #dogPhoto {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        #dogPhoto:hover {
+            transform: scale(1.02);
+        }
+        
+        .dog-caption {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            color: #ff3366;
+            font-style: italic;
+            font-weight: bold;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.7);
+            font-size: 20px;
+            animation: float 5s linear infinite;
+        }
+        
+        .message {
+            margin: 25px 0;
+            font-size: 1.6rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            min-height: 70px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: rgba(255, 204, 213, 0.3);
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .instructions {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .for-cami {
+                font-size: 1.7rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+                min-width: 170px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .dog-photo-container {
+                max-width: 90%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .for-cami {
+                font-size: 1.4rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+                min-width: 140px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <div class="for-cami">Para Cami </div>
+        
+        <div class="heart-container">
+            <div class="heart">♥</div>
+        </div>
+        
+        <div class="buttons-container">
+            <button id="yesBtn" class="btn btn-yes">Obviamente que si</button>
+            <button id="noBtn" class="btn btn-no">No</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <div class="dog-photo-container" id="dogPhotoContainer">
+            <div class="dog-photo-frame">
+                <img id="dogPhoto" src="https://i.imgur.com/e7WnedB.jpeg" alt="Cute Dog for Cami">
+                <div class="dog-caption">Ninis tambien te ama! 💖</div>
+            </div>
+            <p class="instructions"></p>
+        </div>
+        
+        <div class="floating-hearts" id="floatingHearts"></div>
+        
+        <div class="footer">
+            Hecho con mucho <span style="color:#ff4d6d">♥</span> para Cami 
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const container = document.querySelector('.container');
+            const dogPhotoContainer = document.getElementById('dogPhotoContainer');
+            const dogPhoto = document.getElementById('dogPhoto');
+            
+            // Create floating hearts
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '♥';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                floatingHearts.appendChild(heart);
+            }
+            
+            // Yes button click handler
+            yesBtn.addEventListener('click', function() {
+                message.textContent = "Soy el mas feliz del mundo 💖";
+                message.classList.add('show');
+                
+                // Show the dog photo
+                dogPhotoContainer.style.display = 'block';
+                
+                // Create celebration hearts
+                createCelebrationHearts();
+                
+                // Change background to celebration mode
+                document.body.style.background = "linear-gradient(45deg, #ff6b8b, #ff99ac, #ffccd5, #ffde59)";
+                
+                // Disable buttons
+                yesBtn.disabled = true;
+                noBtn.disabled = true;
+                yesBtn.style.opacity = "0.7";
+                noBtn.style.opacity = "0.7";
+                yesBtn.textContent = "YES! 💖";
+                
+                // Play celebration sound
+                playCelebrationSound();
+            });
+            
+            // No button hover/move away effect
+            noBtn.addEventListener('mouseover', function() {
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('touchstart', function(e) {
+                // For mobile touch devices
+                moveNoButton();
+                e.preventDefault();
+            });
+            
+            // No button click handler (in case they somehow manage to click it)
+            noBtn.addEventListener('click', function() {
+                message.textContent = "No lo intentes mas... no puedes decir que no mi amor 😉";
+                message.classList.add('show');
+                
+                // Hide dog photo if it was showing
+                dogPhotoContainer.style.display = 'none';
+                
+                // Move the button again
+                setTimeout(moveNoButton, 300);
+            });
+            
+            // Function to move the No button to a random position
+            function moveNoButton() {
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+                
+                // Calculate maximum positions to keep button inside container
+                const maxX = containerRect.width - buttonRect.width - 20;
+                const maxY = containerRect.height - buttonRect.height - 20;
+                
+                // Generate random position within container
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                // Apply the new position
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                
+                // Change button text occasionally
+                if (Math.random() > 0.7) {
+                    const messages = ["No", "Are you sure, Cami?", "Think again!", "Maybe?", "Try again!", "Not happening!"];
+                    noBtn.textContent = messages[Math.floor(Math.random() * messages.length)];
+                }
+            }
+            
+            // Function to create celebration hearts
+            function createCelebrationHearts() {
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('floating-heart');
+                        heart.innerHTML = '♥';
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                        heart.style.color = '#ff4d6d';
+                        heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                        heart.style.animationDelay = '0s';
+                        floatingHearts.appendChild(heart);
+                        
+                        // Remove heart after animation completes
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 4000);
+                    }, i * 100);
+                }
+            }
+            
+            // Function to play a celebration sound (using Web Audio API)
+            function playCelebrationSound() {
+                try {
+                    // Create audio context
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    // Play a cheerful tune (a simple major chord arpeggio)
+                    const frequencies = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    
+                    frequencies.forEach((freq, index) => {
+                        setTimeout(() => {
+                            const oscillator = audioContext.createOscillator();
+                            const gainNode = audioContext.createGain();
+                            
+                            oscillator.connect(gainNode);
+                            gainNode.connect(audioContext.destination);
+                            
+                            oscillator.frequency.value = freq;
+                            oscillator.type = 'sine';
+                            
+                            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                            
+                            oscillator.start(audioContext.currentTime);
+                            oscillator.stop(audioContext.currentTime + 0.5);
+                        }, index * 150);
+                    });
+                } catch (e) {
+                    // Audio might not be supported in some browsers
+                    console.log("Audio not supported in this browser");
+                }
+            }
+            
+            // Initial setup - ensure No button is positioned properly
+            setTimeout(() => {
+                // Add a click event to the document to prevent cheating
+                document.addEventListener('click', function(e) {
+                    // If the click is near the no button, move it
+                    const noBtnRect = noBtn.getBoundingClientRect();
+                    const clickX = e.clientX;
+                    const clickY = e.clientY;
+                    
+                    // Check if click is within 100px of the no button
+                    const distance = Math.sqrt(
+                        Math.pow(clickX - (noBtnRect.left + noBtnRect.width/2), 2) + 
+                        Math.pow(clickY - (noBtnRect.top + noBtnRect.height/2), 2)
+                    );
+                    
+                    if (distance < 100 && !yesBtn.disabled) {
+                        moveNoButton();
+                    }
+                });
+            }, 100);
+            
+            // Instructions for replacing with your own dog photo
+            console.log("To add your own dog photo:");
+            console.log("1. Replace the 'src' attribute of the dogPhoto image element");
+            console.log("2. Line 224 in the HTML code: change the URL to your dog's photo");
+            console.log("3. You can use a direct image link or upload to a service like Imgur");
+        });
+    </script>
+</body>
+</html>
